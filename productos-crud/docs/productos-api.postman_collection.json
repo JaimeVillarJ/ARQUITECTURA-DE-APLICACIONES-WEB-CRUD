@@ -1,0 +1,41 @@
+{
+  "info": {
+    "name": "API Productos - CRUD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000/api" }],
+  "item": [
+    {
+      "name": "1. POST - Crear producto",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/productos",
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Café molido 500 g\",\n  \"descripcion\": \"Café colombiano tostión media\",\n  \"precio\": 18900\n}" }
+      }
+    },
+    { "name": "2. GET - Listar productos", "request": { "method": "GET", "url": "{{baseUrl}}/productos" } },
+    { "name": "3. GET - Obtener producto por id", "request": { "method": "GET", "url": "{{baseUrl}}/productos/1" } },
+    {
+      "name": "4. PUT - Actualizar producto",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/productos/1",
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Café molido 500 g\",\n  \"descripcion\": \"Tostión oscura\",\n  \"precio\": 19500\n}" }
+      }
+    },
+    { "name": "5. DELETE - Eliminar producto", "request": { "method": "DELETE", "url": "{{baseUrl}}/productos/1" } },
+    { "name": "Error 404 - Producto inexistente", "request": { "method": "GET", "url": "{{baseUrl}}/productos/9999" } },
+    { "name": "Error 400 - Id no numérico", "request": { "method": "GET", "url": "{{baseUrl}}/productos/abc" } },
+    {
+      "name": "Error 400 - Datos inválidos",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/productos",
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"\",\n  \"precio\": -5\n}" }
+      }
+    }
+  ]
+}
